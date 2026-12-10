@@ -71,21 +71,53 @@
       top: 0;
     }
 
+    
     #msg {
-      position: fixed;
-      left: 50%;
-      top: 50%;
-      margin: 0;
-      transform: translate(-50%, -50%);
-      white-space: nowrap;
-      font-family: "Monotype Corsiva", cursive;
-      font-weight: 700;
-      color: var(--msg);
-      text-shadow: 0 0 14px rgba(255, 120, 90, .55);
-      opacity: 0;
-      transition: opacity 1.8s ease;
-      pointer-events: none;
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        margin: 0;
+        transform: translate(-50%, -50%);
+        white-space: nowrap;
+        font-family: "Monotype Corsiva", cursive;
+        font-weight: 700;
+
+        background: linear-gradient(
+            90deg,
+            #ff4d6d,
+            #ff914d,
+            #ffe066,
+            #70d6a3,
+            #4dabf7,
+            #9b72f2,
+            #ff70b8,
+            #ff4d6d
+        );
+
+        background-size: 300% auto;
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+
+        filter: drop-shadow(0 0 10px rgba(255, 180, 220, 0.5));
+
+        animation: rainbowFlow 6s linear infinite;
+
+        opacity: 0;
+        transition: opacity 1.8s ease;
+        pointer-events: none;
     }
+
+    @keyframes rainbowFlow {
+        0% {
+            background-position: 0% center;
+        }
+
+        100% {
+            background-position: 300% center;
+        }
+    }
+
 
     #cta {
       position: fixed;
